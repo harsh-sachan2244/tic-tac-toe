@@ -18,17 +18,20 @@ const winPatterns=[
     ,[8,4,0]
     ,[6,4,2],];
 
+  
+
     const resetGame=()=>{
+        count=0;
         turn0=true;
         enableBoxes();
-         
         msgcontainer.classList.add("hide");
 
     }
-
+let count=0;    
     boxes.forEach((box)=>{ 
         box.addEventListener("click",()=>{
-            
+             if(box.innerText != "")
+        return;
             if(turn0){//player O
                 box.innerText ="O";
                 turn0=false;
@@ -37,6 +40,11 @@ const winPatterns=[
                 box.innerText ="X";
                 turn0=true;
             }
+            count++; 
+        console.log("Count:", count);
+       let winnerfound=checkWinner();
+       if(winnerfound){return;}
+         if(count==9&& !winnerfound){resetGame();}
             box.disabled=true;
 
             checkWinner(); 
@@ -79,12 +87,16 @@ const winPatterns=[
             if(p1!="" && p2!="" && p3!=""){
                 if(p1==p2 && p2==p3){
                     showWinner(p1);
+                    return true;
 
                 }
             }
     }
+        return false;
    }
 
    Newgamebtn.addEventListener("click",resetGame);
    resetbtn.addEventListener("click",resetGame);
-   
+
+
+ 
